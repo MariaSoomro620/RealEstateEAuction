@@ -1,0 +1,7 @@
+<%@ page import="java.util.*" %><%@ include file="includes/header.jsp" %><h1>Properties</h1>
+<form class="filters" method="get"><input name="q" placeholder="Search title or location" value="<%=request.getParameter("q")==null?"":request.getParameter("q")%>">
+<select name="type"><option value="">All types</option><option>House</option><option>Apartment</option><option>Plot</option><option>Commercial</option></select><input name="min" type="number" placeholder="Min price"><input name="max" type="number" placeholder="Max price"><button>Search / Filter</button></form>
+<% List<Map<String,Object>> list=(List<Map<String,Object>>)request.getAttribute("properties"); if(list==null||list.isEmpty()){ %><p>No properties found.</p><% } else { for(Map<String,Object> x:list){ %>
+<article class="listing"><div><h3><%=x.get("title")%></h3><p><%=x.get("location")%> · <%=x.get("property_type")%></p><p><%=x.get("description")%></p><strong>Starting price: <%=x.get("starting_price")%></strong><p>Status: <%=x.get("status")%></p></div>
+<% if("ADMIN".equals(session.getAttribute("role"))&&"PENDING".equals(x.get("status"))){ %><form method="post" action="<%=request.getContextPath()%>/property/status"><input type="hidden" name="id" value="<%=x.get("id")%>"><button name="status" value="APPROVED">Approve</button><button class="danger" name="status" value="REJECTED">Reject</button></form><% } %></article><% }} %>
+<%@ include file="includes/footer.jsp" %>
